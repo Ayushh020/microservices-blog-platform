@@ -1,0 +1,42 @@
+{
+  "name": "microservices-blog-platform",
+  "version": "1.0.0",
+  "description": "Microservices-based blogging platform with MongoDB",
+  "scripts": {
+    "install:all": "npm install && cd api-gateway && npm install && cd ../user-service && npm install && cd ../post-service && npm install && cd ../comment-service && npm install && cd ../frontend && npm install && cd ..",
+    "install:mongoose": "cd user-service && npm install mongoose && cd ../post-service && npm install mongoose && cd ../comment-service && npm install mongoose && cd ..",
+    "start": "concurrently -n \"GATEWAY,USER,POST,COMMENT,FRONTEND\" -c \"bgBlue,bgGreen,bgYellow,bgMagenta,bgCyan\" \"npm run start:gateway\" \"npm run start:user\" \"npm run start:post\" \"npm run start:comment\" \"npm run start:frontend\"",
+    "start:gateway": "cd api-gateway && node server.js",
+    "start:user": "cd user-service && node server.js",
+    "start:post": "cd post-service && node server.js",
+    "start:comment": "cd comment-service && node server.js",
+    "start:frontend": "cd frontend && npm start",
+    "start:backend": "concurrently -n \"GATEWAY,USER,POST,COMMENT\" -c \"bgBlue,bgGreen,bgYellow,bgMagenta\" \"npm run start:gateway\" \"npm run start:user\" \"npm run start:post\" \"npm run start:comment\"",
+    "dev": "concurrently -n \"GATEWAY,USER,POST,COMMENT,FRONTEND\" -c \"bgBlue,bgGreen,bgYellow,bgMagenta,bgCyan\" \"npm run dev:gateway\" \"npm run dev:user\" \"npm run dev:post\" \"npm run dev:comment\" \"npm run start:frontend\"",
+    "dev:gateway": "cd api-gateway && nodemon server.js",
+    "dev:user": "cd user-service && nodemon server.js",
+    "dev:post": "cd post-service && nodemon server.js",
+    "dev:comment": "cd comment-service && nodemon server.js",
+    "mongodb:start": "net start MongoDB",
+    "mongodb:stop": "net stop MongoDB",
+    "clean": "cd api-gateway && rmdir /s /q node_modules && cd ../user-service && rmdir /s /q node_modules && cd ../post-service && rmdir /s /q node_modules && cd ../comment-service && rmdir /s /q node_modules && cd ../frontend && rmdir /s /q node_modules",
+    "setup": "npm run install:all && npm run install:mongoose",
+    "postinstall": "echo Installation complete! Run 'npm run setup' to install all dependencies."
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "microservices",
+    "blog",
+    "nodejs",
+    "express",
+    "react",
+    "mongodb",
+    "jwt",
+    "authentication"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
